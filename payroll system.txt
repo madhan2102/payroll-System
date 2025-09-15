@@ -1,0 +1,73 @@
+package test;
+import java.util.Scanner;
+public class PayrollSystem {
+	
+	static double companytaxrate=0.10;
+	public static void main(String[] args) {
+		Scanner sc=new Scanner(System.in);
+		
+		System.out.println("Enter Employee Name: ");
+		String name=sc.nextLine();
+		
+		System.out.println("Enter department  (Hr/it/sales): ");
+		String department=sc.nextLine();
+		
+		System.out.println("Enter basic pay:  ");
+		double basicpay=sc.nextDouble();
+		
+		System.out.println("Enter HRA: ");
+		double hra=sc.nextDouble();
+		
+		System.out.println("Enter DA: ");
+		double da=sc.nextDouble();
+		
+		double grosssalary=basicpay+hra+da;
+		
+		double tax=0;
+			switch(department.toLowerCase()) {
+			case "hr":
+				tax=grosssalary*0.08;
+				break;
+			case "it":
+				tax=grosssalary*0.12;
+				break;
+			case"sales":
+			tax=grosssalary*0.10;
+			break;
+			default:
+				System.out.println("unknown department,applying company taxrate");
+				
+			tax= grosssalary*companytaxrate;	
+				
+			}
+		
+		double netsalary =  grosssalary-tax;
+		
+		String bonusmessage ;
+		if(netsalary>=50000) {
+			bonusmessage="EMPLOYEE IS ELIGIBLE FOR BONUS";
+		}
+		else {
+			bonusmessage="NOT EMPLOYEE IS ELIGIBLE FOR BONUS";
+		}
+		
+		
+		String bonusmessage1 = (netsalary>=50000)? " eligible for bonus":"not eligible for bonus";
+	
+	
+		System.out.println("\n---- EMPLOYEE PAYROLE  DETAILS---");
+	System.out.println("name: "+ name);
+	System.out.println("department: "+ department);
+	System.out.println("grosssalary: "+ grosssalary);
+	System.out.println("tax detected: "+ tax );
+	System.out.println("net salary: "+ netsalary);
+	System.out.println("bonus salary: "+ bonusmessage1);
+	
+	System.out.println(" DONE BY : Madhan");
+	sc.close();
+	
+	
+	}
+
+	
+}
